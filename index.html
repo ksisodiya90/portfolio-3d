@@ -3,10 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Interactive 3D card carousel portfolio of Karan Sisodiya — Software Engineer (Backend & AWS Cloud).">
+<title>Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)</title>
+<meta name="description" content="Five years in cloud backend: Go serverless at Trelleborg, Java microservices at TCS. Explore Karan Sisodiya’s systems, architecture flows, and career milestones in 3D.">
+<meta name="author" content="Karan Sisodiya">
 <meta name="theme-color" content="#0b282e">
+<link rel="canonical" href="https://ksisodiya90.github.io/portfolio-3d/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ksisodiya90.github.io/portfolio-3d/">
+<meta property="og:title" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)">
+<meta property="og:description" content="Five years in cloud backend: Go serverless at Trelleborg, Java microservices at TCS.">
+<meta property="og:image" content="https://ksisodiya90.github.io/portfolio-3d/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)">
+<meta name="twitter:description" content="Five years in cloud backend: Go serverless at Trelleborg, Java microservices at TCS.">
+<meta name="twitter:image" content="https://ksisodiya90.github.io/portfolio-3d/assets/og-card.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161E27'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23F9F8F5'%3EKS%3C/text%3E%3C/svg%3E">
-<title>Karan Sisodiya — Backend &amp; AWS Cloud Portfolio</title>
 <style>
 /* 3D card carousel: styles. Inside a card, 1em = 5% of the card's width, so everything scales with it. */
 .deck{--gold:linear-gradient(135deg,#ffe6ac,#c8903a 38%,#f6d48c 58%,#a06c26);--focus:#7de2d1;--paper:#f6efe2;--paper-ink:#1d1614;--rule:#c5401f;
@@ -113,9 +127,9 @@
 
 /* Polished portfolio shell, glassmorphic HUD, contextual pill, and architecture flow modals */
 :root{
-  --hud-bg:rgba(11,7,9,.72);
-  --hud-bg-strong:rgba(11,7,9,.88);
-  --hud-border:rgba(255,255,255,.14);
+  --hud-bg:rgba(11,7,9,.76);
+  --hud-bg-strong:rgba(11,7,9,.9);
+  --hud-border:rgba(255,255,255,.15);
   --hud-text:#f7efe8;
   --hud-soft:#cfc2b8;
   --hud-aqua:#7de2d1;
@@ -131,18 +145,34 @@ html,body{
   -webkit-font-smoothing:antialiased;
   -moz-osx-font-smoothing:grayscale;
   text-rendering:optimizeLegibility;
-  overflow:hidden;
+  overflow:clip;
 }
 .portfolio-shell{
   position:relative;
   width:100%;
   height:100dvh;
   isolation:isolate;
+  overflow:clip;
 }
+/* Fix 1: overflow:clip prevents programmatic scrolling of .deck when clicking Back/Flip/Next */
 .portfolio-shell > .deck{
   box-sizing:border-box;
   height:100%;
-  padding-top:3.85rem;
+  padding-top:3.9rem;
+  overflow:clip;
+  overscroll-behavior:none;
+}
+/* Fix 2: Move One card button above the overview grid so it never covers Card 10 */
+.deck.deck-all .deck-progress{
+  order:-2;
+}
+.deck.deck-all .deck-controls{
+  order:-1;
+  margin:.45rem auto .25rem;
+}
+.deck.deck-all .deck-view{
+  overflow:clip;
+  touch-action:none;
 }
 
 /* Smooth button micro-interactions inside the deck */
@@ -169,8 +199,8 @@ html,body{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:.75rem;
-  padding:.65rem clamp(.75rem,2.4vw,1.6rem);
+  gap:.6rem;
+  padding:.58rem clamp(.65rem,2.4vw,1.6rem);
   pointer-events:none;
 }
 .studio-hud > *{
@@ -179,11 +209,11 @@ html,body{
 .hud-group{
   display:flex;
   align-items:center;
-  gap:.4rem;
+  gap:.3rem;
   background:var(--hud-bg);
   border:1px solid var(--hud-border);
   border-radius:999px;
-  padding:.22rem;
+  padding:.2rem;
   backdrop-filter:blur(14px) saturate(140%);
   -webkit-backdrop-filter:blur(14px) saturate(140%);
   box-shadow:0 .45rem 1.6rem rgba(0,0,0,.32);
@@ -196,21 +226,22 @@ html,body{
   background:none;
   color:var(--hud-text);
   font:650 .9rem/1 inherit;
-  padding:.22rem .75rem .22rem .26rem;
+  padding:.18rem .75rem .18rem .22rem;
   border-radius:999px;
-  min-height:2.45rem;
+  min-height:2.75rem;
+  min-width:2.75rem;
   cursor:pointer;
   transition:background .2s var(--hud-ease),transform .18s var(--hud-ease);
 }
 .hud-brand:hover{background:rgba(255,255,255,.12)}
 .hud-brand:active{transform:scale(.97)}
 .hud-monogram{
-  width:2rem;
-  height:2rem;
+  width:2.1rem;
+  height:2.1rem;
   border-radius:50%;
   display:grid;
   place-items:center;
-  font:800 .78rem/1 inherit;
+  font:800 .8rem/1 inherit;
   letter-spacing:.02em;
   color:#1d1614;
   background:linear-gradient(135deg,#ffe6ac,#c8903a 42%,#f6d48c 64%,#a06c26);
@@ -252,21 +283,24 @@ html,body{
   100%{box-shadow:0 0 0 0 rgba(62,224,156,0)}
 }
 
-/* Shape switcher pills */
+/* Shape switcher pills & header action buttons (>=44px tap targets) */
 .shape-bar{
-  gap:.18rem;
+  gap:.16rem;
 }
 .hud-btn{
+  box-sizing:border-box;
   border:0;
   background:transparent;
   color:var(--hud-soft);
   font:650 .82rem/1 inherit;
-  min-height:2.45rem;
+  min-height:2.75rem;
+  min-width:2.75rem;
   padding:0 .82rem;
   border-radius:999px;
   cursor:pointer;
   display:inline-flex;
   align-items:center;
+  justify-content:center;
   gap:.38rem;
   text-decoration:none;
   white-space:nowrap;
@@ -291,12 +325,21 @@ html,body{
   background:var(--hud-aqua);
   color:#1d1614;
 }
+.hud-btn--gold{
+  background:rgba(246,212,140,.18);
+  color:var(--hud-gold);
+}
+.hud-btn--gold:hover{
+  background:var(--hud-gold);
+  color:#1d1614;
+}
 .hud-btn svg{
-  width:.95rem;
-  height:.95rem;
+  width:1rem;
+  height:1rem;
   flex:none;
 }
 .hud-shape-cycle{display:none}
+.hud-flow-mobile{display:none}
 .hud-clock{
   font-size:.76rem;
   font-weight:600;
@@ -306,7 +349,7 @@ html,body{
   border-left:1px solid rgba(255,255,255,.12);
 }
 
-/* Contextual Floating Dock Pill (bottom-right on desktop, compact chip on mobile) */
+/* Contextual Floating Dock Pill (bottom-right on desktop) */
 .context-dock{
   position:fixed;
   right:clamp(.8rem,2.4vw,1.6rem);
@@ -379,6 +422,11 @@ html,body{
   background:rgba(255,255,255,.12);
   color:#fff;
 }
+.portfolio-shell:has(.deck-all) .context-dock,
+.portfolio-shell:has(.deck-all) .hint-pill{
+  opacity:0;
+  pointer-events:none;
+}
 
 /* Modal System (Architecture Flow Walkthrough + Recruiter Quick Summary) */
 .modal-overlay{
@@ -387,8 +435,8 @@ html,body{
   z-index:50;
   display:grid;
   place-items:center;
-  padding:clamp(.8rem,3vw,2rem);
-  background:rgba(7,5,10,.72);
+  padding:clamp(.75rem,3vw,2rem);
+  background:rgba(7,5,10,.74);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
   opacity:0;
@@ -419,12 +467,14 @@ html,body{
 .modal-card--sm{
   width:min(36rem,100%);
 }
+/* Fix 3: Explicit flex:none on head/foot and flex:1 min-height:0 on body so footer chips never overlap body text */
 .modal-head{
+  flex:none;
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:1rem;
-  padding:1.15rem 1.35rem .95rem;
+  padding:1.1rem 1.3rem .9rem;
   border-bottom:1px solid rgba(255,255,255,.1);
 }
 .modal-kicker{
@@ -437,7 +487,7 @@ html,body{
 }
 .modal-title{
   margin:0;
-  font-size:1.3rem;
+  font-size:1.25rem;
   font-weight:800;
   line-height:1.15;
   letter-spacing:-.015em;
@@ -446,8 +496,8 @@ html,body{
   border:1px solid rgba(255,255,255,.15);
   background:rgba(255,255,255,.07);
   color:var(--hud-text);
-  width:2.5rem;
-  height:2.5rem;
+  width:2.75rem;
+  height:2.75rem;
   border-radius:50%;
   display:grid;
   place-items:center;
@@ -457,29 +507,54 @@ html,body{
 }
 .modal-close:hover{background:rgba(255,255,255,.18);transform:rotate(90deg)}
 .modal-body{
-  padding:1.15rem 1.35rem 1.25rem;
-  overflow:auto;
+  flex:1 1 auto;
+  min-height:0;
+  padding:1.1rem 1.3rem 1.25rem;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
   display:flex;
   flex-direction:column;
-  gap:1rem;
+  gap:.95rem;
 }
 .modal-foot{
+  flex:none;
+  position:relative;
+  z-index:2;
   display:flex;
   flex-wrap:wrap;
   align-items:center;
   justify-content:space-between;
-  gap:.65rem;
-  padding:.85rem 1.35rem 1rem;
-  border-top:1px solid rgba(255,255,255,.1);
-  background:rgba(0,0,0,.22);
+  gap:.65rem .9rem;
+  padding:.85rem 1.3rem 1rem;
+  border-top:1px solid rgba(255,255,255,.12);
+  background:#120d18;
 }
 
-/* Interactive Architecture Flow SVG & Steps */
+/* Fix 3: Scrollable, legible flow diagram on mobile */
+.flow-stage-wrap{
+  display:flex;
+  flex-direction:column;
+  gap:.35rem;
+  flex:none;
+}
 .flow-stage{
-  background:radial-gradient(ellipse at 50% 30%,rgba(42,141,153,.18),rgba(10,7,14,.85) 85%);
-  border:1px solid rgba(255,255,255,.1);
+  background:radial-gradient(ellipse at 50% 30%,rgba(42,141,153,.18),rgba(10,7,14,.88) 85%);
+  border:1px solid rgba(255,255,255,.12);
   border-radius:1rem;
-  padding:1rem .75rem;
+  padding:.95rem .75rem;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+}
+.flow-scroll-hint{
+  display:none;
+  font-size:.74rem;
+  color:var(--hud-soft);
+  text-align:right;
+  padding-right:.2rem;
 }
 .flow-svg{
   display:block;
@@ -496,8 +571,8 @@ html,body{
   fill:#f6efe2;
   font-family:inherit;
 }
-.flow-node .fn-title{font-size:13px;font-weight:750}
-.flow-node .fn-sub{font-size:10.5px;fill:#c9bfb7}
+.flow-node .fn-title{font-size:13.5px;font-weight:750}
+.flow-node .fn-sub{font-size:11px;fill:#c9bfb7}
 .flow-edge{
   fill:none;
   stroke:rgba(255,255,255,.25);
@@ -528,14 +603,15 @@ html,body{
   flex-wrap:wrap;
   gap:.45rem;
   align-items:center;
+  flex:none;
 }
 .flow-chip{
   border:1px solid rgba(255,255,255,.15);
   background:rgba(255,255,255,.06);
   color:var(--hud-soft);
   font:650 .8rem/1 inherit;
-  min-height:2.4rem;
-  padding:0 .85rem;
+  min-height:2.75rem;
+  padding:0 .9rem;
   border-radius:999px;
   cursor:pointer;
   transition:background .2s var(--hud-ease),color .2s var(--hud-ease),border-color .2s ease;
@@ -563,11 +639,13 @@ html,body{
   font-size:.94rem;
   line-height:1.45;
   color:#f6efe2;
+  flex:none;
 }
 .flow-cols{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:1rem;
+  gap:.85rem;
+  flex:none;
 }
 .flow-box{
   background:rgba(255,255,255,.04);
@@ -591,6 +669,8 @@ html,body{
   display:flex;
   flex-wrap:wrap;
   gap:.38rem;
+  flex:1 1 12rem;
+  min-width:0;
 }
 .flow-tags span{
   font-size:.76rem;
@@ -623,7 +703,8 @@ html,body{
   align-items:center;
   justify-content:space-between;
   gap:.5rem;
-  padding:.7rem .9rem;
+  min-height:2.75rem;
+  padding:.65rem .9rem;
   border-radius:.8rem;
   background:rgba(255,255,255,.06);
   border:1px solid rgba(255,255,255,.1);
@@ -670,21 +751,6 @@ html,body{
   outline-offset:2px;
 }
 
-.hud-btn--gold{
-  background:rgba(246,212,140,.18);
-  color:var(--hud-gold);
-}
-.hud-btn--gold:hover{
-  background:var(--hud-gold);
-  color:#1d1614;
-}
-.hud-flow-mobile{display:none}
-.portfolio-shell:has(.deck-all) .context-dock,
-.portfolio-shell:has(.deck-all) .hint-pill{
-  opacity:0;
-  pointer-events:none;
-}
-
 /* Responsive adjustments */
 @media (max-width:1080px){
   .hint-pill{display:none}
@@ -696,23 +762,48 @@ html,body{
   .context-dock{display:none}
   .hud-flow-mobile.is-visible{display:inline-flex}
 }
-@media (max-width:600px){
-  .portfolio-shell > .deck{padding-top:3.45rem}
-  .studio-hud{padding:.48rem .55rem;gap:.32rem}
-  .hud-brand-name{display:none}
+/* Fix 6: Label all mobile header icons and keep every tap target >= 44x44px */
+@media (max-width:640px){
+  .portfolio-shell > .deck{padding-top:4.15rem}
+  .studio-hud{padding:.4rem .45rem;gap:.28rem}
+  .hud-group{padding:.14rem;gap:.12rem;border-radius:1.2rem}
+  .hud-brand-name,
   .hud-brand-status{display:none}
-  .hud-brand{padding:.16rem}
-  .hud-btn{padding:0 .54rem;font-size:.76rem;min-height:2.25rem}
-  .hud-btn .lbl-hide-sm{display:none}
+  .hud-brand{
+    min-width:44px;
+    min-height:44px;
+    padding:0;
+    justify-content:center;
+  }
+  .studio-hud .hud-btn{
+    flex-direction:column;
+    justify-content:center;
+    gap:3px;
+    min-width:44px;
+    min-height:44px;
+    padding:4px 6px;
+    border-radius:.95rem;
+    font-size:.64rem;
+    font-weight:700;
+    line-height:1;
+  }
+  .studio-hud .hud-btn svg{
+    width:1rem;
+    height:1rem;
+  }
+  /* Fix 3: Legible horizontally scrollable flow diagram on mobile */
+  .flow-svg{min-width:38rem}
+  .flow-scroll-hint{display:block}
   .flow-cols,.summary-links{grid-template-columns:minmax(0,1fr)}
-}
-@media (max-width:440px){
-  .hud-btn{padding:0 .48rem}
-  .hud-btn .lbl-hide-xs{display:none}
+  .modal-head{padding:.9rem 1rem .75rem}
+  .modal-body{padding:.9rem 1rem 1rem}
+  .modal-foot{padding:.75rem 1rem .85rem}
 }
 @media (orientation:landscape) and (max-height:520px){
   .portfolio-shell > .deck{padding-top:0}
   .studio-hud,.context-dock,.hint-pill{display:none}
+  .deck.deck-all .deck-progress,
+  .deck.deck-all .deck-controls{order:0}
 }
 @media (prefers-reduced-motion:reduce){
   .hud-dot,.flow-edge.is-on{animation:none!important}
@@ -756,15 +847,15 @@ html,body{
       </button>
       <button type="button" class="hud-btn" id="hud-summary" aria-label="Open 5-line quick summary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" stroke-linecap="round"/></svg>
-        <span class="lbl-hide-sm">Summary</span>
+        <span>Summary</span>
       </button>
       <button type="button" class="hud-btn" id="hud-copy-email" aria-label="Copy email address ksisodiya90@gmail.com">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-        <span class="lbl-hide-sm">Email</span>
+        <span>Email</span>
       </button>
       <a class="hud-btn hud-btn--accent" href="./assets/Resume_Karan_Sisodiya.pdf" download="Resume_Karan_Sisodiya.pdf" aria-label="Download Resume PDF" title="Download Resume PDF">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="lbl-hide-xs">Resume</span>
+        <span>Resume</span>
       </a>
     </div>
   </header>
@@ -796,7 +887,10 @@ html,body{
       </button>
     </div>
     <div class="modal-body">
-      <div class="flow-stage" id="flow-stage"></div>
+      <div class="flow-stage-wrap">
+        <div class="flow-stage" id="flow-stage"></div>
+        <span class="flow-scroll-hint" aria-hidden="true">Swipe diagram horizontally →</span>
+      </div>
       <div class="flow-steps" id="flow-steps" role="group" aria-label="Walkthrough steps"></div>
       <p class="flow-caption" id="flow-caption" aria-live="polite"></p>
       <div class="flow-cols">
@@ -1008,8 +1102,8 @@ ${controls?`<div class="deck-controls"><button data-do="prev">${esc(W.prev)}</bu
   let bg=room?silk($('.deck-room')):null;
   const size=()=>{const w=V.w=view.clientWidth||1,h=V.h=view.clientHeight||1;V.W=min(h*.86*ratio,w*.84);V.H=min(h*.86,V.W/min(ratio,max(ratio*.86,.58)));if(w>h)V.H=V.W/ratio;V.P=2*h;
     const u=max(V.W/20,13);root.style.setProperty('--w',V.W+'px');root.style.setProperty('--h',V.H+'px');root.style.setProperty('--u',u+'px');view.style.perspective=V.P+'px';
-    V.s=0;for(let c=1;c<=n;c++){const r=Math.ceil(n/c),k=min(w*.94/c/(V.W*1.1),h*.94/r/(V.H*1.08));if(k>V.s)Object.assign(V,{s:k,cols:c,rows:r})}
-    if(V.s*V.W<104){V.s=min(104/V.W,.9);V.cols=max(1,w*.94/(V.W*V.s*1.1)|0);V.rows=Math.ceil(n/V.cols)}V.over=max(0,V.rows*V.H*1.08*V.s-h*.94); // too many to fit: the overview scrolls
+    if(w<=390){V.cols=min(2,n);V.rows=Math.ceil(n/V.cols);V.s=min(w*.92/(V.cols*V.W*1.1),.9)}else{V.s=0;for(let c=1;c<=n;c++){const r=Math.ceil(n/c),k=min(w*.94/c/(V.W*1.1),h*.94/r/(V.H*1.08));if(k>V.s)Object.assign(V,{s:k,cols:c,rows:r})}
+    if(V.s*V.W<104){V.s=min(104/V.W,.9);V.cols=max(1,w*.94/(V.W*V.s*1.1)|0);V.rows=Math.ceil(n/V.cols)}}V.over=max(0,V.rows*V.H*1.08*V.s-h*.88); // too many to fit: the overview scrolls
     bg?.size(root.clientWidth,root.clientHeight,[.35,.7,min(devicePixelRatio||1,1.5)][level]);wake()};
 
   /* floating vectors: they spring home, flee the pointer and lean into the swipe */
@@ -1078,7 +1172,6 @@ const placeVec = (name, x, y, w, h = w) => `<svg x="${x}" y="${y}" width="${w}" 
 
 /* Rich 3-to-4-layer soft-clay illustrations with genuine depth separation */
 const CLAY = {
-  /* Card 1: Developer studio laptop + ambient halo */
   introHalo: () =>
     '<ellipse cx="122" cy="112" rx="92" ry="52" fill="#7de2d1" opacity=".16"/>' +
     '<ellipse cx="122" cy="152" rx="86" ry="12" fill="#000" opacity=".2"/>',
@@ -1094,7 +1187,6 @@ const CLAY = {
     '<rect x="84" y="131" width="36" height="5" rx="2.5" fill="#1d1614" opacity=".24"/>' +
     gleam(66, 46, 16, 5, -18),
 
-  /* Card 2: DynamoDB cylinder stack + Cognito shield */
   dbConnector: () =>
     '<ellipse cx="116" cy="116" rx="94" ry="26" fill="#000" opacity=".18"/>' +
     '<path d="M72 68Q114 28 156 54" fill="none" stroke="#fff4e2" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" opacity=".55"/>',
@@ -1113,7 +1205,6 @@ const CLAY = {
     gleam(36, 32, 8, 4, -25) +
     '</g>',
 
-  /* Card 3: Hexagonal GraphQL mesh split into ring + lifted core for real 3D separation */
   graphqlRing: () =>
     '<ellipse cx="120" cy="162" rx="68" ry="11" fill="#000" opacity=".22"/>' +
     strokeClay('<path d="M120 22L180 56V122L120 156L60 122V56Z"/>', '#f6efe2', 9) +
@@ -1131,7 +1222,6 @@ const CLAY = {
     '<circle cx="120" cy="89" r="10" fill="#fff4e2" opacity=".9"/>' +
     gleam(111, 79, 8, 5, -35),
 
-  /* Card 4: 3-tier parallax ocean waves + maritime buoy */
   waveBack: () =>
     clay('<path d="M14 102C40 88 64 88 92 102S146 116 174 102 210 88 226 102V156A10 10 0 0 1 216 164H24A10 10 0 0 1 14 156Z"/>', '#5fb3c9'),
   buoyBody: () =>
@@ -1145,7 +1235,6 @@ const CLAY = {
     clay('<path d="M10 118C40 104 68 106 96 120S152 134 180 120 212 106 230 118V156A10 10 0 0 1 220 164H20A10 10 0 0 1 10 156Z"/>', '#2a8d99') +
     clay('<path d="M10 138C42 126 70 128 100 140S156 150 186 138 214 128 230 138V156A10 10 0 0 1 220 164H20A10 10 0 0 1 10 156Z"/>', '#175f80'),
 
-  /* Card 5: Parallel CI lanes + lifted emerald check badge */
   ciTracks: () =>
     clay('<rect x="14" y="12" width="160" height="126" rx="20"/>', '#2b201b') +
     clay('<rect x="24" y="26" width="140" height="24" rx="12"/>', '#120d0b') +
@@ -1160,7 +1249,6 @@ const CLAY = {
     '<path d="M170 77L182 89L204 63" fill="none" stroke="#f6efe2" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>' +
     gleam(173, 57, 9, 5, -35),
 
-  /* Card 6: Folded coastal map + radar pulse rings */
   coastalMap: () =>
     '<ellipse cx="120" cy="148" rx="92" ry="11" fill="#000" opacity=".2"/>' +
     clay('<path d="M22 44L84 28V132L22 148Z"/>', '#2a8d99') +
@@ -1174,14 +1262,12 @@ const CLAY = {
     clay('<circle cx="120" cy="92" r="20"/>', '#f6efe2', BALL) +
     '<circle cx="120" cy="92" r="10" fill="#e2512f"/>',
 
-  /* Card 7: Orbital arc backdrop for rocket */
   orbitArc: () =>
     '<ellipse cx="120" cy="108" rx="92" ry="34" transform="rotate(-14 120 108)" fill="none" stroke="#ff8fb0" stroke-width="4" stroke-dasharray="10 10" opacity=".5"/>' +
     '<circle cx="52" cy="44" r="4" fill="#fff4e2" opacity=".75"/>' +
     '<circle cx="192" cy="120" r="3.5" fill="#e9b75a" opacity=".8"/>' +
     '<circle cx="34" cy="86" r="3" fill="#7de2d1" opacity=".7"/>',
 
-  /* Card 8: Isometric soft-clay stack plate */
   plate: (top, side, dy) =>
     `<g transform="translate(0 ${dy})">` +
     clay('<path d="M36 46L120 82L204 46V62L120 98L36 62Z"/>', side) +
@@ -1189,7 +1275,6 @@ const CLAY = {
     gleam(98, 36, 16, 6, -24) +
     '</g>',
 
-  /* Card 10: Motion trail behind paper plane */
   planeTrail: () =>
     '<path d="M46 132Q106 116 146 66" fill="none" stroke="#fff4e2" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" opacity=".55"/>',
 };
@@ -1298,7 +1383,7 @@ const cards = [
     mood: '#1b6474',
     eyebrow: 'Backend & AWS Cloud',
     title: 'Karan Sisodiya',
-    text: 'Five years shipping Go serverless systems, GraphQL APIs, and cloud microservices.',
+    text: 'Five years in cloud backend: Go serverless at Trelleborg, Java microservices at TCS.',
     label: 'Portfolio',
     pattern: 'rings',
     floats: ['cloud', 'spark'],
@@ -1845,6 +1930,7 @@ const openFlow = id => {
   $('#flow-kicker').textContent = flow.kicker;
   $('#flow-title').textContent = flow.title;
   $('#flow-stage').innerHTML = flow.svg;
+  $('#flow-stage').scrollLeft = 0;
   $('#flow-left-title').textContent = flow.leftLabel;
   $('#flow-left-text').textContent = flow.leftText;
   $('#flow-right-title').textContent = flow.rightLabel;
