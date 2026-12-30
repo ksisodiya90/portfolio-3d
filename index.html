@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)</title>
-<meta name="description" content="Five years in cloud backend: Go serverless at Trelleborg, Java microservices at TCS. Explore Karan Sisodiya’s systems, architecture flows, and career milestones in 3D.">
+<meta name="description" content="Backend and cloud engineer, 5 years: Go serverless on AWS since Jun 2025, Java microservices at TCS before that.">
 <meta name="author" content="Karan Sisodiya">
 <meta name="theme-color" content="#0b282e">
 <link rel="canonical" href="https://ksisodiya90.github.io/portfolio-3d/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ksisodiya90.github.io/portfolio-3d/">
 <meta property="og:title" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)">
-<meta property="og:description" content="Five years in cloud backend: Go serverless at Trelleborg, Java microservices at TCS.">
+<meta property="og:description" content="Backend and cloud engineer, 5 years: Go serverless on AWS since Jun 2025, Java microservices at TCS before that.">
 <meta property="og:image" content="https://ksisodiya90.github.io/portfolio-3d/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Karan Sisodiya — Software Engineer (Backend &amp; AWS Cloud)">
-<meta name="twitter:description" content="Five years in cloud backend: Go serverless at Trelleborg, Java microservices at TCS.">
+<meta name="twitter:description" content="Backend and cloud engineer, 5 years: Go serverless on AWS since Jun 2025, Java microservices at TCS before that.">
 <meta name="twitter:image" content="https://ksisodiya90.github.io/portfolio-3d/assets/og-card.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23161E27'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23F9F8F5'%3EKS%3C/text%3E%3C/svg%3E">
 <style>
@@ -125,7 +125,7 @@
  .deck-page .deck-controls{flex-direction:column;align-self:center;margin:0 .7rem 0 0}}
 @media (prefers-reduced-motion:reduce){.deck *{animation:none!important;transition:none!important}}
 
-/* Polished portfolio shell, glassmorphic HUD, contextual pill, and architecture flow modals */
+/* Polished portfolio shell, glassmorphic HUD, structured front details, contextual pill, and modals */
 :root{
   --hud-bg:rgba(11,7,9,.76);
   --hud-bg-strong:rgba(11,7,9,.9);
@@ -154,7 +154,7 @@ html,body{
   isolation:isolate;
   overflow:clip;
 }
-/* Fix 1: overflow:clip prevents programmatic scrolling of .deck when clicking Back/Flip/Next */
+/* overflow:clip prevents programmatic scrolling of .deck when clicking Back/Flip/Next */
 .portfolio-shell > .deck{
   box-sizing:border-box;
   height:100%;
@@ -162,7 +162,7 @@ html,body{
   overflow:clip;
   overscroll-behavior:none;
 }
-/* Fix 2: Move One card button above the overview grid so it never covers Card 10 */
+/* Move One card button above the overview grid so it never covers Card 10 */
 .deck.deck-all .deck-progress{
   order:-2;
 }
@@ -173,6 +173,75 @@ html,body{
 .deck.deck-all .deck-view{
   overflow:clip;
   touch-action:none;
+}
+
+/* Structured front details for Cards 1, 7, 8, 9, and 10 (scaled in card em, preserves 3D depth) */
+.deck-details{
+  --z:.55;
+  display:flex;
+  flex-direction:column;
+  gap:.34em;
+  margin-top:.12em;
+  font-size:.88em;
+  line-height:1.34;
+}
+.deck-detail-line{
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+.deck-detail-line.is-lead{
+  font-weight:700;
+  font-size:1.03em;
+}
+.deck-detail-timeline{
+  list-style:none;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:.42em;
+}
+.deck-detail-timeline li{
+  padding:.42em .62em;
+  border-radius:.55em;
+  background:color-mix(in srgb,var(--ink) 12%,transparent);
+  font-size:.94em;
+  font-weight:550;
+  line-height:1.3;
+  text-wrap:pretty;
+}
+.deck-detail-kv{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:.28em .65em;
+  align-items:baseline;
+}
+.deck-detail-kv dt{
+  font-weight:750;
+  opacity:.85;
+  white-space:nowrap;
+}
+.deck-detail-kv dd{
+  margin:0;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.deck-back-text{
+  gap:.6em;
+  font-size:.95em;
+  line-height:1.4;
+  overflow-x:hidden;
+}
+.deck-back-text dl{
+  grid-template-columns:auto minmax(0,1fr);
+}
+.deck-back-text dd{
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.deck-back-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.25em .45em;
 }
 
 /* Smooth button micro-interactions inside the deck */
@@ -219,6 +288,7 @@ html,body{
   box-shadow:0 .45rem 1.6rem rgba(0,0,0,.32);
 }
 .hud-brand{
+  box-sizing:border-box;
   display:inline-flex;
   align-items:center;
   gap:.55rem;
@@ -467,7 +537,6 @@ html,body{
 .modal-card--sm{
   width:min(36rem,100%);
 }
-/* Fix 3: Explicit flex:none on head/foot and flex:1 min-height:0 on body so footer chips never overlap body text */
 .modal-head{
   flex:none;
   display:flex;
@@ -532,7 +601,7 @@ html,body{
   background:#120d18;
 }
 
-/* Fix 3: Scrollable, legible flow diagram on mobile */
+/* Scrollable, legible flow diagram on mobile */
 .flow-stage-wrap{
   display:flex;
   flex-direction:column;
@@ -762,11 +831,11 @@ html,body{
   .context-dock{display:none}
   .hud-flow-mobile.is-visible{display:inline-flex}
 }
-/* Fix 6: Label all mobile header icons and keep every tap target >= 44x44px */
+/* Labeled >= 44x44px mobile header buttons sized cleanly down to 360px width */
 @media (max-width:640px){
-  .portfolio-shell > .deck{padding-top:4.15rem}
-  .studio-hud{padding:.4rem .45rem;gap:.28rem}
-  .hud-group{padding:.14rem;gap:.12rem;border-radius:1.2rem}
+  .portfolio-shell > .deck{padding-top:4.1rem}
+  .studio-hud{padding:.38rem .35rem;gap:.24rem}
+  .hud-group{padding:.12rem;gap:.1rem;border-radius:1.15rem}
   .hud-brand-name,
   .hud-brand-status{display:none}
   .hud-brand{
@@ -781,17 +850,16 @@ html,body{
     gap:3px;
     min-width:44px;
     min-height:44px;
-    padding:4px 6px;
-    border-radius:.95rem;
-    font-size:.64rem;
+    padding:4px 4px;
+    border-radius:.9rem;
+    font-size:.61rem;
     font-weight:700;
     line-height:1;
   }
   .studio-hud .hud-btn svg{
-    width:1rem;
-    height:1rem;
+    width:.98rem;
+    height:.98rem;
   }
-  /* Fix 3: Legible horizontally scrollable flow diagram on mobile */
   .flow-svg{min-width:38rem}
   .flow-scroll-hint{display:block}
   .flow-cols,.summary-links{grid-template-columns:minmax(0,1fr)}
@@ -1029,10 +1097,10 @@ const cardHTML=(d,i=0,n=1)=>{const m=moodOf(d.mood),M=d.media,where=M?.place||'b
   return`<article class="deck-card" data-i="${i}" data-media="${M?where:'none'}" aria-roledescription="card" aria-label="${i+1} of ${n}: ${esc(d.title||d.label||fig)}" style="--card:${m.card};--ink:${m.ink};--accent:${m.accent}">
 <i class="deck-core"></i><i class="deck-side"></i><i class="deck-side"></i>
 <div class="deck-front"><div class="deck-paper">${M&&where==='cover'?file(M):`<i class="deck-pattern" data-pattern="${esc(d.pattern||'rings')}"></i>`}<i class="deck-band"></i><i class="deck-sheen"></i>${d.foil?'<i class="deck-foil"></i>':''}</div>
-<div class="deck-slots">${p('eyebrow')}${fig?`<p class="deck-figure" style="--len:${max(3.6,fig.length)}">${esc(fig)}</p>`:''}${p('title','h2')}${p('text')}${d.tags?`<ul class="deck-tags">${d.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${d.action?`<a class="deck-action" href="${esc(link(d.action.href))}"${d.action.newTab?' target="_blank" rel="noopener"':''}>${esc(d.action.label)}</a>`:''}${
+<div class="deck-slots">${p('eyebrow')}${fig?`<p class="deck-figure" style="--len:${max(3.6,fig.length)}">${esc(fig)}</p>`:''}${p('title','h2')}${d.frontDetails?`<div class="deck-details">${d.frontDetails.kind==='kv'?`<dl class="deck-detail-kv">${d.frontDetails.rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:d.frontDetails.kind==='timeline'?`<ul class="deck-detail-timeline">${d.frontDetails.rows.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:d.frontDetails.rows.map((r,idx)=>`<p class="deck-detail-line${idx===0&&d.frontDetails.lead?' is-lead':''}">${esc(r)}</p>`).join('')}</div>`:p('text')}${d.tags?`<ul class="deck-tags">${d.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}${d.action?`<a class="deck-action" href="${esc(link(d.action.href))}"${d.action.newTab?' target="_blank" rel="noopener"':''}>${esc(d.action.label)}</a>`:''}${
   M&&where!=='cover'?`<div class="deck-media">${M.layers?M.layers.map((l,j)=>`<div class="deck-layer" style="--z:${+l.z||0};--i:${j}">${l.html}</div>`).join(''):file(M)}</div>`:''}</div>
 <div class="deck-foot"><span>${esc(d.label)}</span><span>${i+1} / ${n}</span></div>${d.back?`<span class="deck-badge">${FLIP}</span>`:''}</div>
-${d.back?`<div class="deck-back"><div class="deck-paper"></div><div class="deck-back-text"><h3>${esc(d.back.title)}</h3>${[].concat(d.back.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${d.back.facts?`<dl>${d.back.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}${d.back.link?`<p><a href="${esc(link(d.back.link.href))}">${esc(d.back.link.label)}</a></p>`:''}</div></div>`:'<div class="deck-back"><div class="deck-paper"></div></div>'}</article>`};
+${d.back?`<div class="deck-back"><div class="deck-paper"></div><div class="deck-back-text"><h3>${esc(d.back.title)}</h3>${[].concat(d.back.text||[]).map(t=>`<p>${esc(t)}</p>`).join('')}${d.back.facts?`<dl>${d.back.facts.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`:''}${d.back.links?`<p class="deck-back-links">${d.back.links.map(l=>`<a href="${esc(link(l.href))}"${l.newTab?' target="_blank" rel="noopener"':''}>${esc(l.label)}</a>`).join(' · ')}</p>`:d.back.link?`<p><a href="${esc(link(d.back.link.href))}">${esc(d.back.link.label)}</a></p>`:''}</div></div>`:'<div class="deck-back"><div class="deck-paper"></div></div>'}</article>`};
 
 /* ---------- the room: slow folds of silk that glow under the pointer. Without WebGL 2 the CSS gradient stays ---------- */
 const silk=canvas=>{const g=canvas.getContext('webgl2',{alpha:false,antialias:false,powerPreference:'low-power'});if(!g)return null;
@@ -1279,13 +1347,13 @@ const CLAY = {
     '<path d="M46 132Q106 116 146 66" fill="none" stroke="#fff4e2" stroke-width="4.5" stroke-dasharray="8 8" stroke-linecap="round" opacity=".55"/>',
 };
 
-/* Architecture Flow Walkthrough Data (directly from ksisodiya90.github.io) */
+/* Architecture Flow Walkthrough Data */
 const FLOWS = {
   'graphql-platform': {
     kicker: 'System 01 · Backend & Auth',
     title: 'Serverless Go GraphQL Services',
     leftLabel: 'Multi-Region GraphQL Services',
-    leftText: 'Go resolvers on AWS Lambda and AppSync power spatial geometry (point, line, polygon, circle), versioned CRUD, SPX/XML export, subscriptions, and license admin.',
+    leftText: 'Go resolvers on AWS Lambda behind AppSync GraphQL APIs power Routes, Annotations, Newsletter, Berths, Ports, Tugs, Pilot Boarding Places, and Flowlists.',
     rightLabel: 'DynamoDB & Cognito Design',
     rightText: 'Runs across 5 AWS data regions with a global user table. Reused Cognito’s existing username lookup directly—avoiding a new DynamoDB GSI and migration.',
     tags: ['Go', 'AWS AppSync', 'AWS Lambda', 'DynamoDB', 'Amazon Cognito'],
@@ -1293,7 +1361,7 @@ const FLOWS = {
       { label: '1. Auth & Lookup', nodes: ['n1'], edges: ['e1'], text: 'Amazon Cognito handles OTP login, token refresh, and direct username lookup—eliminating a redundant DynamoDB GSI and backfill.' },
       { label: '2. GraphQL API', nodes: ['n1', 'n2', 'n3'], edges: ['e1', 'e2'], text: 'AWS AppSync dispatches authorized GraphQL queries and mutations, resolving account context against the global user table.' },
       { label: '3. Go Resolvers', nodes: ['n3', 'n4'], edges: ['e3'], text: 'Go services on AWS Lambda execute business rules using clean repository and dependency-injection patterns.' },
-      { label: '4. DynamoDB Store', nodes: ['n4', 'n5'], edges: ['e4'], text: 'Regional DynamoDB tables and the global user table persist domain records with targeted indexes (email GSI and proposed manager index).' },
+      { label: '4. DynamoDB Store', nodes: ['n4', 'n5'], edges: ['e4'], text: 'Regional DynamoDB tables and the global user table persist domain records with targeted indexes, conditional writes, and AWS CDK in Go.' },
     ],
     svg: `<svg class="flow-svg" viewBox="0 0 740 162" role="img" aria-label="Serverless Go GraphQL architecture flow">
       <g class="flow-node" data-node="n1"><rect x="12" y="18" width="166" height="54" rx="10"/><text x="95" y="42" text-anchor="middle" class="fn-title">Amazon Cognito</text><text x="95" y="59" text-anchor="middle" class="fn-sub">OTP · Username Lookup</text></g>
@@ -1309,20 +1377,20 @@ const FLOWS = {
   },
   'telemetry-pipeline': {
     kicker: 'System 02 · Telemetry',
-    title: 'Water-Level Telemetry Pipeline',
+    title: 'Maritime Telemetry Pipeline',
     leftLabel: 'External Ingestion',
-    leftText: 'Integrates external maritime observation and water-level REST APIs (wind, tide, current, and water-level readings) into the marine cloud platform.',
-    rightLabel: 'Normalization & MQTT',
-    rightText: 'Go AWS Lambda validates incoming payloads, normalizes water-level measurements from centimeters to meters, and publishes live updates over Mosquitto MQTT.',
-    tags: ['Go', 'AWS Lambda', 'MQTT (Mosquitto)', 'External REST APIs'],
+    leftText: 'Polls the Port of Rotterdam observations REST API for wind, tide, current, and water-level readings.',
+    rightLabel: 'Normalisation & MQTT',
+    rightText: 'Go AWS Lambda normalises water-level readings from cm to metres and publishes live updates to the Mosquitto MQTT broker.',
+    tags: ['Go', 'AWS Lambda', 'MQTT (Mosquitto)', 'Port of Rotterdam REST'],
     steps: [
-      { label: '1. Ingest API', nodes: ['n1', 'n2'], edges: ['e1'], text: 'Go AWS Lambda polls external maritime observation REST endpoints for wind, tide, current, and water-level readings.' },
-      { label: '2. Convert cm → m', nodes: ['n2'], edges: [], text: 'Incoming payloads are validated and normalized, converting raw water-level readings from centimeters to meters.' },
-      { label: '3. Publish MQTT', nodes: ['n2', 'n3'], edges: ['e2'], text: 'Normalized telemetry messages are published live to the Mosquitto MQTT broker.' },
-      { label: '4. Live Platform', nodes: ['n3', 'n4'], edges: ['e3'], text: 'Downstream cloud services consume standardized telemetry for real-time maritime operations.' },
+      { label: '1. Ingest API', nodes: ['n1', 'n2'], edges: ['e1'], text: 'Go AWS Lambda polls the Port of Rotterdam observations REST API for wind, tide, current, and water-level readings.' },
+      { label: '2. Convert cm → m', nodes: ['n2'], edges: [], text: 'Incoming payloads are validated and normalised, converting raw water-level readings from centimetres to metres.' },
+      { label: '3. Publish MQTT', nodes: ['n2', 'n3'], edges: ['e2'], text: 'Normalised telemetry messages are published live to the Mosquitto MQTT broker.' },
+      { label: '4. Live Platform', nodes: ['n3', 'n4'], edges: ['e3'], text: 'Downstream cloud services consume standardised telemetry for real-time maritime operations.' },
     ],
-    svg: `<svg class="flow-svg" viewBox="0 0 740 112" role="img" aria-label="Water-Level Telemetry Pipeline flow">
-      <g class="flow-node" data-node="n1"><rect x="10" y="24" width="164" height="64" rx="10"/><text x="92" y="51" text-anchor="middle" class="fn-title">External REST API</text><text x="92" y="69" text-anchor="middle" class="fn-sub">Hydro-Meteo · Tide</text></g>
+    svg: `<svg class="flow-svg" viewBox="0 0 740 112" role="img" aria-label="Maritime Telemetry Pipeline flow">
+      <g class="flow-node" data-node="n1"><rect x="10" y="24" width="164" height="64" rx="10"/><text x="92" y="51" text-anchor="middle" class="fn-title">Port of Rotterdam</text><text x="92" y="69" text-anchor="middle" class="fn-sub">Observations REST API</text></g>
       <g class="flow-node" data-node="n2"><rect x="210" y="24" width="174" height="64" rx="10"/><text x="297" y="51" text-anchor="middle" class="fn-title">Go AWS Lambda</text><text x="297" y="69" text-anchor="middle" class="fn-sub">Validate · cm → m</text></g>
       <g class="flow-node" data-node="n3"><rect x="420" y="24" width="142" height="64" rx="10"/><text x="491" y="51" text-anchor="middle" class="fn-title">MQTT Broker</text><text x="491" y="69" text-anchor="middle" class="fn-sub">Mosquitto Stream</text></g>
       <g class="flow-node" data-node="n4"><rect x="598" y="24" width="132" height="64" rx="10"/><text x="664" y="51" text-anchor="middle" class="fn-title">Cloud Platform</text><text x="664" y="69" text-anchor="middle" class="fn-sub">Live Telemetry</text></g>
@@ -1335,15 +1403,15 @@ const FLOWS = {
     kicker: 'System 03 · Quality & CI',
     title: 'GraphQL API Integration Test Harness',
     leftLabel: 'Schema & Access Checks',
-    leftText: 'Automated service tests and cross-user flow tests verifying 13 deployed GraphQL schemas, Cognito auth, 3 user roles, tenant isolation, and resource sharing.',
+    leftText: 'Automated integration suite verifying 13 deployed GraphQL schemas, authentication, 3 user roles, tenant isolation, and resource sharing.',
     rightLabel: 'Parallel GitLab CI',
-    rightText: 'Runs automatically on every merge request using OIDC authentication to AWS, completing in about 2 minutes and attaching an HTML report.',
+    rightText: 'Authenticates to AWS via OIDC on every merge request, completing in about 2 minutes and posting an HTML report.',
     tags: ['GraphQL', '13 Schemas', '3 Roles', 'GitLab CI', 'OIDC'],
     steps: [
       { label: '1. MR Trigger', nodes: ['n1', 'n2'], edges: ['e1'], text: 'Every GitLab merge request authenticates to AWS via OIDC and triggers the automated test harness.' },
       { label: '2. Parallel Run', nodes: ['n2', 'n3'], edges: ['e2'], text: 'Service tests and cross-user flow tests run in parallel—completing the entire suite in about 2 minutes.' },
-      { label: '3. Verify 13 APIs', nodes: ['n3'], edges: [], text: 'Checks 13 GraphQL schemas against deployed AppSync endpoints across 3 roles, tenant isolation, and sharing.' },
-      { label: '4. HTML Report', nodes: ['n3', 'n4'], edges: ['e3'], text: 'Generates a structured HTML test report attached directly to the merge request for quick review.' },
+      { label: '3. Verify 13 APIs', nodes: ['n3'], edges: [], text: 'Exercises 13 deployed AppSync GraphQL schemas across 3 roles, tenant isolation, and resource sharing.' },
+      { label: '4. HTML Report', nodes: ['n3', 'n4'], edges: ['e3'], text: 'Posts a structured HTML test report directly on the merge request for quick review.' },
     ],
     svg: `<svg class="flow-svg" viewBox="0 0 740 112" role="img" aria-label="GraphQL API Integration Test Harness flow">
       <g class="flow-node" data-node="n1"><rect x="10" y="24" width="146" height="64" rx="10"/><text x="83" y="51" text-anchor="middle" class="fn-title">GitLab MR CI</text><text x="83" y="69" text-anchor="middle" class="fn-sub">OIDC Auth to AWS</text></g>
@@ -1356,12 +1424,12 @@ const FLOWS = {
     </svg>`,
   },
   'maritime-alert-map': {
-    kicker: 'System 04 · Frontend MVP',
+    kicker: 'System 04 · GMDE MVP',
     title: 'Maritime Alert Map MVP',
     leftLabel: 'Interactive Map Workflows',
-    leftText: 'Displays maritime alerts on Google Maps with interactive geographic boundary filtering and structured alert creation forms.',
+    leftText: 'Plots maritime alerts on Google Maps with geographic boundary filtering and structured alert creation for Global Maritime Data Exchange.',
     rightLabel: 'Frontend Delivery',
-    rightText: 'Built with React, TypeScript, and Material UI and shipped continuously via automated GitLab CI deployments to GitLab Pages.',
+    rightText: 'Built with React, TypeScript, and Material UI; GitLab CI builds and publishes the static bundle to GitLab Pages.',
     tags: ['React', 'TypeScript', 'Material UI', 'Google Maps', 'GitLab Pages'],
     steps: [
       { label: '1. CI Deploy', nodes: ['n1', 'n2'], edges: ['e1'], text: 'GitLab CI builds and publishes the static React and TypeScript bundle directly to GitLab Pages.' },
@@ -1370,7 +1438,7 @@ const FLOWS = {
     ],
     svg: `<svg class="flow-svg" viewBox="0 0 740 112" role="img" aria-label="Maritime Alert Map MVP flow">
       <g class="flow-node" data-node="n1"><rect x="24" y="24" width="180" height="64" rx="10"/><text x="114" y="51" text-anchor="middle" class="fn-title">GitLab Pages</text><text x="114" y="69" text-anchor="middle" class="fn-sub">Automated CI Deploy</text></g>
-      <g class="flow-node" data-node="n2"><rect x="258" y="24" width="214" height="64" rx="10"/><text x="365" y="51" text-anchor="middle" class="fn-title">Alert Map MVP</text><text x="365" y="69" text-anchor="middle" class="fn-sub">React · TypeScript · MUI</text></g>
+      <g class="flow-node" data-node="n2"><rect x="258" y="24" width="214" height="64" rx="10"/><text x="365" y="51" text-anchor="middle" class="fn-title">GMDE Alert Map</text><text x="365" y="69" text-anchor="middle" class="fn-sub">React · TypeScript · MUI</text></g>
       <g class="flow-node" data-node="n3"><rect x="526" y="24" width="190" height="64" rx="10"/><text x="621" y="51" text-anchor="middle" class="fn-title">Google Maps UI</text><text x="621" y="69" text-anchor="middle" class="fn-sub">Geo Filter · Alerts</text></g>
       <path class="flow-edge" data-edge="e1" d="M204 56L256 56"/>
       <path class="flow-edge" data-edge="e2" d="M472 56L524 56"/>
@@ -1381,9 +1449,18 @@ const FLOWS = {
 const cards = [
   {
     mood: '#1b6474',
-    eyebrow: 'Backend & AWS Cloud',
+    eyebrow: 'Cloud Developer · Trelleborg',
     title: 'Karan Sisodiya',
-    text: 'Five years in cloud backend: Go serverless at Trelleborg, Java microservices at TCS.',
+    text: 'Backend and cloud engineer, 5 years: Go serverless on AWS since Jun 2025, Java microservices at TCS before that.',
+    frontDetails: {
+      kind: 'lines',
+      lead: true,
+      rows: [
+        'Cloud Developer · Trelleborg Marine Systems India',
+        'Jun 2025 - Present · Ahmedabad',
+        'Go serverless on AWS · 5 years backend',
+      ],
+    },
     label: 'Portfolio',
     pattern: 'rings',
     floats: ['cloud', 'spark'],
@@ -1397,14 +1474,14 @@ const cards = [
       ],
     },
     back: {
-      title: 'Ahmedabad to global teams',
+      title: 'Cloud Developer · Trelleborg Marine Systems India',
       text: [
-        'Cloud Developer at Trelleborg Marine Systems India, building multi-region AWS systems with the Denmark product team.',
+        'Jun 2025 - Present. Go services on AWS Lambda behind AppSync GraphQL APIs, DynamoDB data modelling and CDK infrastructure, working with the Denmark-based product team.',
       ],
       facts: [
         ['Experience', '5 years'],
         ['Based in', 'Ahmedabad, India'],
-        ['Notice', '60 days · Open to roles'],
+        ['Notice', '60 days, open to roles'],
       ],
       link: { label: 'Download resume PDF', href: './assets/Resume_Karan_Sisodiya.pdf' },
     },
@@ -1412,10 +1489,10 @@ const cards = [
 
   {
     mood: 'sunrise',
-    eyebrow: 'Username search, no migration',
+    eyebrow: 'Trelleborg Marine Systems',
     figure: '0 GSIs',
-    title: 'Reused Cognito lookup',
-    text: 'Shipped global username search directly through Cognito without a new DynamoDB index.',
+    title: 'Username search via Cognito',
+    text: 'License admin needed email and username lookup on a global user table. Reusing Cognito search avoided a DynamoDB GSI and a backfill.',
     label: 'Architecture',
     pattern: 'rays',
     floats: ['bulb', 'spark'],
@@ -1429,23 +1506,23 @@ const cards = [
       ],
     },
     back: {
-      title: 'The simpler solution won',
+      title: 'No new index, no backfill',
       text: [
-        'License admin needed fast email and username lookup on a global user table. Reusing Cognito’s username search avoided a new GSI and backfill.',
+        'The global user table stayed as it was: Cognito handles OTP login and username lookup, so the new DynamoDB GSI and its backfill were dropped.',
       ],
       facts: [
-        ['New index', 'None needed'],
-        ['Migration', 'Zero backfill'],
-        ['Follow-up', 'Proposed manager GSI'],
+        ['Area', 'Cognito, DynamoDB'],
+        ['Avoided', 'New GSI plus backfill'],
+        ['Stack', 'Go, AppSync, Cognito'],
       ],
     },
   },
 
   {
     mood: 'harbor',
-    eyebrow: 'Backend & auth',
-    title: 'Serverless Go GraphQL',
-    text: 'Spatial geometry, licensing, and admin workflows across five AWS data regions.',
+    eyebrow: 'Trelleborg · Jun 2025 - Present',
+    title: 'Serverless Go GraphQL services',
+    text: 'Go on AWS Lambda behind AppSync GraphQL APIs: Routes, Annotations, Newsletter, Berths, Ports, Tugs, Pilot Boarding Places and Flowlists.',
     tags: ['Go', 'AppSync', 'DynamoDB'],
     label: 'System 01',
     pattern: 'grid',
@@ -1460,14 +1537,14 @@ const cards = [
       ],
     },
     back: {
-      title: 'Five data regions, one API',
+      title: 'Eight domain resources, one stack',
       text: [
-        'Go resolvers on AWS Lambda and AppSync covering spatial geometry, SPX/XML export, Cognito OTP auth, and licensing across dev, test, and prod.',
+        'Routes carries CRUD, versioning, pagination and SPX/XML export; Cognito handles OTP login and authorisation; DynamoDB tables use partition and sort keys, GSIs and conditional writes. Infrastructure is AWS CDK in Go.',
       ],
       facts: [
-        ['Platform', '5 AWS data regions'],
-        ['Auth', 'Cognito OTP & refresh'],
-        ['Stack', 'Go · AppSync · DynamoDB'],
+        ['Employer', 'Trelleborg Marine Systems'],
+        ['Regions', '5 AWS data regions'],
+        ['Stack', 'Go, AppSync, DynamoDB'],
       ],
       link: { label: 'View GitHub profile', href: 'https://github.com/ksisodiya90' },
     },
@@ -1475,9 +1552,9 @@ const cards = [
 
   {
     mood: 'forest',
-    eyebrow: 'Maritime telemetry',
-    title: 'Water-level live stream',
-    text: 'Go Lambda converts coastal readings to meters and publishes live over MQTT.',
+    eyebrow: 'Trelleborg · Port of Rotterdam',
+    title: 'Maritime telemetry pipeline',
+    text: 'Go Lambda polls the Port of Rotterdam observations API for wind, tide and current, normalises cm to metres and publishes over MQTT.',
     tags: ['Go', 'Lambda', 'MQTT'],
     label: 'System 02',
     pattern: 'lines',
@@ -1492,13 +1569,13 @@ const cards = [
       ],
     },
     back: {
-      title: 'From REST to Mosquitto',
+      title: 'External REST into Mosquitto MQTT',
       text: [
-        'Ingests external hydro-meteo and water-level REST observations, normalizes centimeters to meters, and streams live updates via Mosquitto MQTT.',
+        'A Go Lambda fetches and transforms wind, tide, current and water-level readings, then publishes them to the Mosquitto broker for downstream services to consume.',
       ],
       facts: [
-        ['Input', 'External REST APIs'],
-        ['Transform', 'cm to meters'],
+        ['Input', 'Port of Rotterdam REST'],
+        ['Transform', 'cm to metres'],
         ['Broker', 'Mosquitto MQTT'],
       ],
     },
@@ -1506,10 +1583,10 @@ const cards = [
 
   {
     mood: 'marigold',
-    eyebrow: '~2 min in CI',
+    eyebrow: 'Trelleborg · GitLab CI',
     figure: 13,
-    title: 'GraphQL schemas verified',
-    text: 'Parallel GitLab CI checks three roles and tenant isolation on every merge.',
+    title: 'GraphQL APIs under test',
+    text: 'Integration suite on every merge request: authentication, three roles, tenant isolation and resource sharing.',
     label: 'System 03',
     pattern: 'dots',
     celebrate: true,
@@ -1525,21 +1602,21 @@ const cards = [
     back: {
       title: 'Every merge request gated',
       text: [
-        'Parallel integration suite authenticating to AWS via OIDC to check deployed AppSync schemas, role permissions, tenant isolation, and sharing.',
+        'The suite authenticates to AWS with OIDC, exercises the deployed AppSync schemas, and posts an HTML report on the merge request in about 2 minutes.',
       ],
       facts: [
         ['Schemas', '13 GraphQL APIs'],
         ['Roles', '3 access levels'],
-        ['Output', '~2 min · HTML report'],
+        ['Output', 'about 2 min, HTML report'],
       ],
     },
   },
 
   {
     mood: 'sky',
-    eyebrow: 'Frontend MVP',
-    title: 'Maritime Alert Map',
-    text: 'Plots live sea alerts on Google Maps with geographic boundary filtering.',
+    eyebrow: 'Trelleborg · GMDE MVP',
+    title: 'Maritime alert map MVP',
+    text: 'React, TypeScript and Material UI app that plots maritime alerts on Google Maps with geographic filtering and alert creation.',
     tags: ['React', 'TypeScript', 'MUI'],
     label: 'System 04',
     pattern: 'rings',
@@ -1554,12 +1631,12 @@ const cards = [
       ],
     },
     back: {
-      title: 'Typed UI on GitLab Pages',
+      title: 'Global Maritime Data Exchange MVP',
       text: [
-        'Interactive React, TypeScript, and Material UI web app for plotting maritime alerts, boundary filtering, and structured alert creation.',
+        'Built the MVP frontend for GMDE; GitLab CI builds and publishes the static bundle to GitLab Pages.',
       ],
       facts: [
-        ['Frontend', 'React · TS · MUI'],
+        ['Frontend', 'React, TS, MUI'],
         ['Mapping', 'Google Maps'],
         ['Delivery', 'GitLab Pages CI'],
       ],
@@ -1568,10 +1645,16 @@ const cards = [
 
   {
     mood: 'midnight',
-    eyebrow: 'Production cloud engineering',
-    figure: 5,
-    title: 'years in cloud backend',
-    text: 'From containerized Java microservices at TCS to Go serverless at Trelleborg.',
+    eyebrow: 'Experience',
+    title: '5 years in backend and cloud',
+    text: 'Cloud Developer at Trelleborg Marine Systems since Jun 2025; Software Engineer at TCS, Aug 2021 - May 2025.',
+    frontDetails: {
+      kind: 'timeline',
+      rows: [
+        'Trelleborg Marine Systems — Cloud Developer — Jun 2025 to Present',
+        'TCS — Software Engineer — Aug 2021 to May 2025',
+      ],
+    },
     label: 'Experience',
     pattern: 'lines',
     foil: true,
@@ -1588,12 +1671,12 @@ const cards = [
     back: {
       title: 'Career timeline',
       text: [
-        'Cloud Developer at Trelleborg Marine Systems India with the Denmark team; previously Software Engineer at TCS shipping Java on AWS EKS.',
+        'Java microservices with Spring Boot and Apache Camel on AWS EKS at TCS; Go serverless on AWS at Trelleborg.',
       ],
       facts: [
-        ['Trelleborg', 'Jun 2025 – Present'],
-        ['TCS', 'Aug 2021 – May 2025'],
-        ['MSU Intern', 'Feb 2020 – Feb 2021'],
+        ['Trelleborg', 'Jun 2025 - Present'],
+        ['TCS', 'Aug 2021 - May 2025'],
+        ['Internship', 'MSU Baroda, Feb 2020 - Feb 2021'],
       ],
       link: { label: 'Connect on LinkedIn', href: 'https://www.linkedin.com/in/ksisodiya90' },
     },
@@ -1601,10 +1684,18 @@ const cards = [
 
   {
     mood: 'garnet',
-    eyebrow: 'Tools of the trade',
-    title: 'Go, AWS & TypeScript',
-    text: 'Serverless backends, NoSQL data modeling, CI pipelines, and AI-assisted delivery.',
-    tags: ['Go & Java', 'AWS Cloud', 'CI/CD'],
+    eyebrow: 'Technical skills',
+    title: 'Go, AWS and TypeScript',
+    text: 'Go and the AWS SDK v2, AppSync, Lambda, DynamoDB, Cognito, CDK; Java, Spring Boot, Camel; React, TypeScript, MUI.',
+    frontDetails: {
+      kind: 'kv',
+      rows: [
+        ['Backend', 'Go, Java, Spring, Camel'],
+        ['AWS', 'Lambda, AppSync, EKS, IAM'],
+        ['Data', 'DynamoDB, MySQL, MSSQL'],
+      ],
+    },
+    tags: ['Go and Java', 'AWS Cloud', 'CI/CD'],
     label: 'Stack',
     pattern: 'grid',
     floats: ['cube', 'gem'],
@@ -1620,21 +1711,29 @@ const cards = [
     back: {
       title: 'Full technical stack',
       text: [
-        'Go, AWS SDK v2, GraphQL, AppSync, Lambda, DynamoDB, Cognito, MQTT, and React/TS — backed by GitLab CI, Azure DevOps, Docker, and Claude Code.',
+        'Also GitLab CI/CD, Azure DevOps, Docker, Kubernetes, Testify, SonarQube, Checkmarx, Postman, Bruno and Make.',
       ],
       facts: [
-        ['Backend', 'Go · Java · Spring · Camel'],
-        ['AWS', 'Lambda · AppSync · EKS · IAM'],
-        ['Data', 'DynamoDB · MySQL · MSSQL'],
+        ['Backend', 'Go, Java, Spring, Camel'],
+        ['AWS', 'Lambda, AppSync, EKS, IAM'],
+        ['Data', 'DynamoDB, MySQL, MSSQL'],
       ],
     },
   },
 
   {
     mood: 'night',
-    eyebrow: 'MSU Baroda · 2015–2021',
-    title: 'MCA & Cloud training',
-    text: 'Master of Computer Applications, PhD Portal intern, and recent AWS & AI courses.',
+    eyebrow: 'MSU Baroda · 2015-2021',
+    title: 'MCA, BCA and certifications',
+    text: 'MCA 2018-2021 and BCA 2015-2018 at The Maharaja Sayajirao University of Baroda, plus AWS and AI certifications in 2024-25.',
+    frontDetails: {
+      kind: 'lines',
+      lead: true,
+      rows: [
+        'MCA 2018-2021 · BCA 2015-2018 · MSU Baroda',
+        'Certifications: AWS, Udemy, Microsoft (2024-25)',
+      ],
+    },
     label: 'Education',
     pattern: 'dots',
     floats: ['book', 'trophy'],
@@ -1647,23 +1746,32 @@ const cards = [
       ],
     },
     back: {
-      title: 'Degrees & courses',
+      title: 'Degrees and courses',
       text: [
-        'Built the MSU PhD Portal web app in ASP.NET/C# and MS SQL Server during my MCA internship in Vadodara.',
+        'Interned on the MSU PhD Portal, Feb 2020 to Feb 2021, building an ASP.NET and C# app on MS SQL Server. AWS Essential Training for Developers, LinkedIn Learning, Mar 2025. Prompt Engineering for AI Bootcamp, Udemy, Mar 2025. Career Essentials in Generative AI, Microsoft and LinkedIn, Aug 2024.',
       ],
       facts: [
-        ['MCA & BCA', 'MSU Baroda (2015–2021)'],
-        ['AWS Course', 'LinkedIn Learning · Mar 2025'],
-        ['AI Courses', 'Udemy · Microsoft/LinkedIn'],
+        ['MCA', 'MSU Baroda 2021'],
+        ['BCA', 'MSU Baroda 2018'],
+        ['Certs', 'AWS, Udemy, Microsoft'],
       ],
     },
   },
 
   {
     mood: '#1b6474',
-    eyebrow: 'Open to new roles',
-    title: 'Let’s build reliable software',
-    text: 'Based in Ahmedabad, India, with a 60-day notice period.',
+    eyebrow: 'Contact',
+    title: 'Open to backend and cloud roles',
+    text: 'Ahmedabad, India · ksisodiya90@gmail.com · linkedin.com/in/ksisodiya90 · 60-day notice.',
+    frontDetails: {
+      kind: 'kv',
+      rows: [
+        ['Email', 'ksisodiya90@gmail.com'],
+        ['LinkedIn', 'linkedin.com/in/ksisodiya90'],
+        ['GitHub', 'github.com/ksisodiya90'],
+        ['Notice', '60-day notice · Ahmedabad'],
+      ],
+    },
     label: 'Contact',
     pattern: 'rays',
     celebrate: true,
@@ -1679,16 +1787,20 @@ const cards = [
       ],
     },
     back: {
-      title: 'Direct links & resume',
+      title: 'Links',
       text: [
-        'Fastest via email or LinkedIn. Grab the full resume PDF or browse repositories on GitHub.',
+        'Resume PDF, GitHub and the plain portfolio site are linked below.',
       ],
       facts: [
         ['Email', 'ksisodiya90@gmail.com'],
         ['LinkedIn', 'linkedin.com/in/ksisodiya90'],
         ['GitHub', 'github.com/ksisodiya90'],
       ],
-      link: { label: 'Visit ksisodiya90.github.io', href: 'https://ksisodiya90.github.io/' },
+      links: [
+        { label: 'Resume PDF', href: './assets/Resume_Karan_Sisodiya.pdf' },
+        { label: 'GitHub', href: 'https://github.com/ksisodiya90', newTab: true },
+        { label: 'Visit ksisodiya90.github.io', href: 'https://ksisodiya90.github.io/', newTab: true },
+      ],
     },
   },
 ];
